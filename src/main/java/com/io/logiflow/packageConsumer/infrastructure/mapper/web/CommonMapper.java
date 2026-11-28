@@ -1,4 +1,4 @@
-package com.io.logiflow.packageConsumer.infrastructure.mapper;
+package com.io.logiflow.packageConsumer.infrastructure.mapper.web;
 
 import com.io.logiflow.packageConsumer.infrastructure.dao.Package;
 import com.io.logiflow.packageConsumer.infrastructure.dao.Truck;

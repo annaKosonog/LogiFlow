@@ -8,7 +8,7 @@ import com.io.logiflow.packageConsumer.infrastructure.dto.response.DimensionsDTO
 import com.io.logiflow.packageConsumer.infrastructure.dto.response.PackageDTO;
 import com.io.logiflow.packageConsumer.infrastructure.dto.response.TruckDTO;
 import com.io.logiflow.packageConsumer.infrastructure.dto.response.TruckResponseDTO;
-import com.io.logiflow.packageConsumer.infrastructure.mapper.TruckMapper;
+import com.io.logiflow.packageConsumer.infrastructure.mapper.web.TruckMapper;
 import com.io.logiflow.packageConsumer.infrastructure.repository.PackageJpaRepository;
 import com.io.logiflow.packageConsumer.infrastructure.repository.TruckJpaRepository;
 import com.io.logiflow.packageConsumer.infrastructure.exception.ResourceAlreadyExistsException;

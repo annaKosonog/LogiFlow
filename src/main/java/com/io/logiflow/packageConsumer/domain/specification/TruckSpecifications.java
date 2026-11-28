@@ -1,8 +1,8 @@
-package com.io.logiflow.packageConsumer.infrastructure.specification;
+package com.io.logiflow.packageConsumer.domain.specification;
 
 import com.io.logiflow.packageConsumer.infrastructure.dao.Truck;
 import com.io.logiflow.packageConsumer.infrastructure.dto.request.TruckFilterDto;
-import com.io.logiflow.packageConsumer.infrastructure.specification.utils.SpecificationUtils;
+import com.io.logiflow.packageConsumer.domain.specification.utils.SpecificationUtils;
 import org.springframework.data.jpa.domain.Specification;
 
 import java.math.BigDecimal;

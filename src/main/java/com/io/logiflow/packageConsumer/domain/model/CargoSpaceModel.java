@@ -1,4 +1,4 @@
-package com.io.logiflow.packageConsumer.domain;
+package com.io.logiflow.packageConsumer.domain.model;
 import lombok.Getter;
 import lombok.Setter;
 

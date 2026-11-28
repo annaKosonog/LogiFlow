@@ -5,7 +5,7 @@ import com.io.logiflow.packageConsumer.infrastructure.dto.request.PackageCreateR
 import com.io.logiflow.packageConsumer.infrastructure.dto.request.PackageFilterDTO;
 import com.io.logiflow.packageConsumer.infrastructure.dto.response.PackageDTO;
 import com.io.logiflow.packageConsumer.infrastructure.mapper.PackageCreateRequestMapper;
-import com.io.logiflow.packageConsumer.infrastructure.mapper.PackageMapper;
+import com.io.logiflow.packageConsumer.infrastructure.mapper.web.PackageMapper;
 import com.io.logiflow.packageConsumer.infrastructure.repository.PackageJpaRepository;
 import com.io.logiflow.packageConsumer.infrastructure.exception.ResourceNotFoundException;
 import com.io.logiflow.packageConsumer.application.service.PackageService;

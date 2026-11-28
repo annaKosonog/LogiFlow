@@ -1,4 +1,4 @@
-package com.io.logiflow.packageConsumer.infrastructure.mapper;
+package com.io.logiflow.packageConsumer.infrastructure.mapper.web;
 
 import com.io.logiflow.packageConsumer.infrastructure.dao.CargoSpace;
 import com.io.logiflow.packageConsumer.infrastructure.dto.response.CargoSpaceDTO;
@@ -18,6 +18,8 @@ public interface CargoSpaceMapper {
 
     @Mapping(source = "idCargo", target = "uuid")
     CargoSpace toEntity(CargoSpaceDTO spaceDTO);
+
+
 
 
 }

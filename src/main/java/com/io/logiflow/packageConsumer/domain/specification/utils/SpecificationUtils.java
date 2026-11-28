@@ -1,4 +1,4 @@
-package com.io.logiflow.packageConsumer.infrastructure.specification.utils;
+package com.io.logiflow.packageConsumer.domain.specification.utils;
 
 import org.springframework.data.jpa.domain.Specification;
 

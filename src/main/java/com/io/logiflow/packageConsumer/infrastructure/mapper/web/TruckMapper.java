@@ -1,6 +1,7 @@
-package com.io.logiflow.packageConsumer.infrastructure.mapper;
+package com.io.logiflow.packageConsumer.infrastructure.mapper.web;
 
-import com.io.logiflow.packageConsumer.infrastructure.dao.Truck;
+
+import com.io.logiflow.packageConsumer.domain.model.TruckModel;
 import com.io.logiflow.packageConsumer.infrastructure.dto.request.CreateTruckDTO;
 import com.io.logiflow.packageConsumer.infrastructure.dto.response.TruckDTO;
 import com.io.logiflow.packageConsumer.infrastructure.dto.response.TruckResponseDTO;
@@ -13,21 +14,22 @@ public interface TruckMapper {
 
     @Mapping(source = "uuid", target = "idTruck")
     @Mapping(source = "truck", target = "dimensionsDTO")
-    TruckDTO toDTO(Truck truck);
+    TruckDTO toDTO(TruckModel truck);
 
     @Mapping(source = "idTruck", target = "uuid")
-    Truck toEntity(TruckDTO truckDTO);
+    TruckModel toEntity(TruckDTO truckDTO);
 
 
     @Mapping(source = "licensePlate", target = "licensePlate")
     @Mapping(source = "exteriorDimensions.width", target = "width")
     @Mapping(source = "exteriorDimensions.height", target = "height")
     @Mapping(source = "exteriorDimensions.depth_length", target = "length")
-    Truck toEntityTruck(CreateTruckDTO createTruckDTO);
+    TruckModel toTruckModel(CreateTruckDTO createTruckDTO);
 
 
-    @Mapping(target = "uuid", source ="uuid" )
+    @Mapping(target = "uuid", source = "uuid")
     @Mapping(source = "licensePlate", target = "licensePlate")
     @Mapping(source = "truck", target = "dimensions")
-    TruckResponseDTO toTruckResponseDTO(Truck truck);
+    TruckResponseDTO toTruckResponseDTO(TruckModel truck);
+
 }

@@ -1,5 +1,6 @@
 package com.io.logiflow.packageConsumer.domain;
 
+import com.io.logiflow.packageConsumer.domain.model.TruckModel;
 import com.io.logiflow.packageConsumer.infrastructure.dao.Truck;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

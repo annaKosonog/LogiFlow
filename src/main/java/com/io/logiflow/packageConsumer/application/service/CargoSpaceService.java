@@ -1,11 +1,11 @@
 package com.io.logiflow.packageConsumer.application.service;
 
+import com.io.logiflow.packageConsumer.domain.CargoSpaceRepository;
 import com.io.logiflow.packageConsumer.infrastructure.dao.CargoSpace;
 import com.io.logiflow.packageConsumer.infrastructure.dao.Truck;
 import com.io.logiflow.packageConsumer.infrastructure.dto.response.CargoSpaceDTO;
 import com.io.logiflow.packageConsumer.infrastructure.dto.response.DimensionsDTO;
-import com.io.logiflow.packageConsumer.infrastructure.mapper.CargoSpaceMapper;
-import com.io.logiflow.packageConsumer.infrastructure.repository.CargoSpaceRepository;
+import com.io.logiflow.packageConsumer.infrastructure.mapper.web.CargoSpaceMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

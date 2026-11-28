@@ -4,9 +4,7 @@ import com.io.logiflow.packageConsumer.infrastructure.dao.Package;
 import com.io.logiflow.packageConsumer.infrastructure.dao.Truck;
 import com.io.logiflow.packageConsumer.infrastructure.dto.response.DimensionsDTO;
 import com.io.logiflow.packageConsumer.infrastructure.dto.response.PackageDTO;
-import com.io.logiflow.packageConsumer.infrastructure.mapper.CommonMapperImpl;
-import com.io.logiflow.packageConsumer.infrastructure.mapper.PackageMapper;
-import com.io.logiflow.packageConsumer.infrastructure.mapper.PackageMapperImpl;
+import com.io.logiflow.packageConsumer.infrastructure.mapper.web.PackageMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.util.ReflectionTestUtils;
@@ -30,7 +28,7 @@ public class PackageMapperTest {
     void setUp() {
         PackageMapperImpl impl = new PackageMapperImpl();
         ReflectionTestUtils.setField(impl, "commonMapper", new CommonMapperImpl());
-        packageMapper = impl;
+        packageMapper = (PackageMapper) impl;
     }
 
     @Test

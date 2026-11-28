@@ -4,7 +4,7 @@ import com.io.logiflow.packageConsumer.infrastructure.dao.Package;
 import com.io.logiflow.packageConsumer.infrastructure.dao.Truck;
 import com.io.logiflow.packageConsumer.infrastructure.dto.response.CoordinatesDTO;
 import com.io.logiflow.packageConsumer.infrastructure.dto.response.DimensionsDTO;
-import com.io.logiflow.packageConsumer.infrastructure.mapper.CommonMapper;
+import com.io.logiflow.packageConsumer.infrastructure.mapper.web.CommonMapper;
 import com.io.logiflow.packageConsumer.infrastructure.mapper.CommonMapperImpl;
 import org.junit.jupiter.api.Test;
 

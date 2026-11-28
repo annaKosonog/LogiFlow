@@ -1,8 +1,7 @@
-package com.io.logiflow.packageConsumer.domain;
+package com.io.logiflow.packageConsumer.domain.model;
 
 
 import com.io.logiflow.packageConsumer.infrastructure.dao.Package;
-import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 

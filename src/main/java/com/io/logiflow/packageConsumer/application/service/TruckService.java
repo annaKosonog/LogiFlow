@@ -1,17 +1,8 @@
 package com.io.logiflow.packageConsumer.application.service;
 
 import com.io.logiflow.packageConsumer.domain.TruckRepository;
-import com.io.logiflow.packageConsumer.infrastructure.dao.Truck;
-import com.io.logiflow.packageConsumer.infrastructure.dto.request.CreateTruckDTO;
-import com.io.logiflow.packageConsumer.infrastructure.dto.request.PackingRequestDTO;
-import com.io.logiflow.packageConsumer.infrastructure.dto.request.TruckFilterDto;
-import com.io.logiflow.packageConsumer.infrastructure.dto.response.PackingResultDTO;
-import com.io.logiflow.packageConsumer.infrastructure.dto.response.TruckDTO;
-import com.io.logiflow.packageConsumer.infrastructure.dto.response.TruckResponseDTO;
-import com.io.logiflow.packageConsumer.infrastructure.mapper.TruckMapper;
-import com.io.logiflow.packageConsumer.infrastructure.exception.ResourceAlreadyExistsException;
-import com.io.logiflow.packageConsumer.infrastructure.exception.TruckPackingConflictException;
-import com.io.logiflow.packageConsumer.infrastructure.specification.TruckSpecifications;
+import com.io.logiflow.packageConsumer.domain.model.TruckModel;
+import com.io.logiflow.packageConsumer.domain.specification.TruckSpecifications;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -20,8 +11,6 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.UUID;
 
 import static com.io.logiflow.packageConsumer.domain.validator.DimensionValidator.validateDimensions;
 import static com.io.logiflow.packageConsumer.domain.validator.DimensionValidator.validateNotBlank;
@@ -70,8 +59,8 @@ public class TruckService {
             throw new ResourceAlreadyExistsException("The truck with license plate " + newTruck.licensePlate() + " already exists");
         }
 
-        Truck truck = buildTruck(newTruck);
-        Truck savedEntity = truckRepository.save(truck);
+        TruckModel domainTruck = truckMapper.toTruckModel(newTruck);
+        TruckModel savedEntity = truckRepository.save(domainTruck);
         cargoSpaceService.addNewCargoSpaceToTruck(savedEntity, newTruck.cargoSpaceDimensions());
 
         return truckMapper.toTruckResponseDTO(savedEntity);
@@ -81,17 +70,5 @@ public class TruckService {
         if (truck == null || truck.exteriorDimensions() == null || truck.maxPayload() == null) {
             throw new IllegalArgumentException("Dimensions and weight are required");
         }
-    }
-
-    private Truck buildTruck(CreateTruckDTO request) {
-        Truck truck = new Truck();
-        truck.setUuid(UUID.randomUUID());
-        truck.setLicensePlate(request.licensePlate());
-
-        truck.setMaxPayload(request.maxPayload());
-        truck.setWidth(request.exteriorDimensions().getWidth());
-        truck.setHeight(request.exteriorDimensions().getHeight());
-        truck.setLength(request.exteriorDimensions().getDepth_length());
-        return truck;
     }
 }
